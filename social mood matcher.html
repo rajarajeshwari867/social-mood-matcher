@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Social Mood Matcher</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#6a11cb,#2575fc);
+text-align:center;
+color:white;
+padding:50px;
+}
+
+.container{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+width:400px;
+margin:auto;
+}
+
+select,button{
+padding:10px;
+margin:15px;
+font-size:16px;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#ffcc00;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Social Mood Matcher</h1>
+<p>Select your mood and get a matching social activity!</p>
+
+<select id="mood">
+<option value="">--Select Mood--</option>
+<option value="happy">😊 Happy</option>
+<option value="sad">😔 Sad</option>
+<option value="bored">😐 Bored</option>
+<option value="excited">🤩 Excited</option>
+<option value="stressed">😓 Stressed</option>
+</select>
+
+<br>
+
+<button onclick="matchMood()">Find Match</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function matchMood(){
+
+let mood=document.getElementById("mood").value;
+let result=document.getElementById("result");
+
+if(mood==="happy"){
+result.innerHTML="🎉 Share your happiness on social media or call a friend!";
+}
+
+else if(mood==="sad"){
+result.innerHTML="💬 Talk to a close friend or listen to relaxing music.";
+}
+
+else if(mood==="bored"){
+result.innerHTML="🎮 Try an online game or explore a new hobby.";
+}
+
+else if(mood==="excited"){
+result.innerHTML="📸 Post your excitement and invite friends to celebrate!";
+}
+
+else if(mood==="stressed"){
+result.innerHTML="🧘 Take a short break, meditate, or go for a walk.";
+}
+
+else{
+result.innerHTML="⚠ Please select a mood first!";
+}
+
+}
+</script>
+
+</body>
+</html>
